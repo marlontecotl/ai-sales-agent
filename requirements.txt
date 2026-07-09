@@ -1,0 +1,27 @@
+# API
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-multipart==0.0.12
+
+# HTTP client
+httpx==0.27.2
+
+# Database
+sqlalchemy==2.0.35
+alembic==1.13.3
+psycopg2-binary==2.9.9
+
+# LLM
+openai==1.52.0
+
+# Utilidades
+python-dotenv==1.0.1
+tenacity==9.0.0          # retries para el scraper
+rich==13.9.2             # CLI bonito para demo_cli.py
+
+# Dev
+pytest==8.3.3
+pytest-asyncio==0.24.0
+ruff==0.7.0

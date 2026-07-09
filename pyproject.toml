@@ -1,0 +1,25 @@
+[project]
+name = "autoventas-ia"
+version = "0.1.0"
+description = "Agente de WhatsApp 24/7 para agencias de autos seminuevos en CDMX."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = ["_archive", "venv", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["B008", "E501"]  # B008: FastAPI Depends idiom; E501: formatter handles line length
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B017", "SIM117"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

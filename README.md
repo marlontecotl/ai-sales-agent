@@ -95,4 +95,31 @@ Framed honestly as an early-stage, pilot-ready build:
 - **Guardrails & human-in-the-loop** — bounded tool-calling loop, tool-only data access, graceful human escalation.
 - **Software rigor** — ADRs, Conventional Commits, protected main, deterministic mocked tests, CI.
 
-<sub>Case study — source code is private (owned by me). Architecture and results shared; client anonymized.</sub>
+## Run it locally
+
+The **full source is in this repo**. Tests mock the LLM and use in-memory SQLite — no keys or external services needed:
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+pytest                       # 46 tests, ~0.6s, LLM fully mocked
+
+# run the API against a local demo tenant:
+python scripts/init_db.py && python scripts/seed_demo_data.py --tenant demo --n 25
+uvicorn app.api.main:app --reload
+```
+
+## What's in this repo
+
+| Path | |
+|---|---|
+| `app/agent` | bounded tool-calling engine + the 4 tools |
+| `app/api` | FastAPI service — webhook · chat · health |
+| `app/db` | SQLAlchemy 2.0 models + session (multi-tenant by `tenant_id`) |
+| `app/integrations` | messaging-gateway adapter (timeouts, retries, fallback) |
+| `docs/adr` | 6 architecture decision records |
+| `docs` | architecture, API spec, runbook, onboarding |
+| `tests` | 46 deterministic tests (LLM mocked, SQLite) |
+| `CLAUDE.md` | the AI-assisted-SDLC governance harness |
+
+<sub>Real, running source — <b>sanitized for public release</b>: no client/company names, no secrets or credentials (verified with gitleaks); a client-specific scraper and go-to-market docs were removed. Owned by me.</sub>
